@@ -2,9 +2,9 @@
 
 <!-- Why this change, and what it changes -->
 
-## Implemented issues
+## Issue reference
 
-Implements #<issue-number>
+<!-- Ordinary issue: `Implements #<n>`. Goal issue: `Part of #<n>`; add `Refs: #<n>` as the footer below, with the same goal number. Do not use a closing reference for the goal. An existing ordinary issue completed by this PR may be referenced separately. -->
 
 ## Related issues
 
@@ -40,3 +40,5 @@ Implements #<issue-number>
 ## Follow-up issues
 
 <!-- `#<n>` for each follow-up, or `none` -->
+
+<!-- Goal PR footer: `Refs: #<n>` using the same goal number as `Part of`. -->

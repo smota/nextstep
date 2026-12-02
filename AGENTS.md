@@ -20,7 +20,7 @@ Nextstep is a local CLI and domain engine. It is not an application, API, server
 
 ## How work enters this repo
 
-- **Backlog** is GitHub Issues on `smota/nextstep`; one issue becomes one `work/<slug>` branch and one PR (`Implements #<n>`). AgentFlow `standard` role passes are the default way to deliver it; one agent runs them. Meshloop is opt-in: use it only when the user names it or the issue has three or more independent nodes, and see [work intake](docs/work-intake.md) for both paths. Before you add, pick up, plan, or run any work, read [work intake](docs/work-intake.md).
+- **Backlog** is GitHub Issues on `smota/nextstep`; an ordinary issue has one branch and one PR (`Implements #<n>`). A `kind:goal` issue may have several independently reviewable PRs, each using non-closing references. AgentFlow `standard` role passes are the default way to deliver it; one agent runs them. Meshloop is opt-in: use it only when the user names it or the issue has three or more independent nodes. Before you add, pick up, plan, or run any work, read [work intake](docs/work-intake.md) for both paths and goal delivery.
 - **Design records**: architecture decisions as ADRs in `docs/adr/NNN-*.md`; cycle records in `docs/cycles/`; release and delivery plans in `docs/plans/`. Each one links the issue it serves.
 
 <!-- holoself-link-start schema=1 -->

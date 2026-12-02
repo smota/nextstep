@@ -13,14 +13,16 @@ The backlog is the open issues of `smota/nextstep`. Nothing else in the reposito
 - **Private instance work** (career data, personal paths, data-folder operations) stays in the private instance's own tracker. The repository is public: an issue carries only product scope.
 - **Labels** are declared in `.github/labels.json`; sync them with `gh label create <name> --color <hex> --description <text> --force` after editing the manifest.
 
-## Execution: one issue, one branch, one PR
+## Execution: ordinary issues and goals
+
+An ordinary issue has one branch and one PR. An AgentFlow goal issue (`kind:goal`) may have one or more PRs into `main`. Split a goal only when each part has a useful, independently reviewable outcome. A part does not need its own issue.
 
 1. **Select.** Pick an open issue, add `for-implementation:<runtime>`, and post the issue's workflow-status comment (updated in place from here on).
-2. **Branch.** Create a work branch off `main` named `work/<slug>` (`feature/`, `fix/`, `chore/`, `hotfix/` and `spike/` are also valid) with the issue number, e.g. `work/23-planned-career-actions`.
+2. **Branch.** Create a work branch off `main` named `work/<slug>` (`feature/`, `fix/`, `chore/`, `hotfix/` and `spike/` are also valid) with the issue number, e.g. `work/23-planned-career-actions`. For a goal, use a distinct `work/<issue>-<part>` branch for each part. Name any prerequisite PR before opening a dependent PR.
 3. **Run the role passes.** Follow the AgentFlow `standard` profile in [`agent-workflow.config.json`](../agent-workflow.config.json): requirements, design, plan, build, test, review, docs, PR readiness. One agent runs them by default. Record each pass in the issue's workflow-status comment and fill the PR's Agent Review section with the runtime that did the work, as AgentFlow requires. Never add a co-author trailer, a "Generated with" line or a session link.
 4. **Verify.** Run `npm test` and `npm run check` (the `ciCommands`), plus `npm run skills:package` when skills changed.
-5. **Deliver.** Open one PR into `main` whose body says `Implements #<n>`, using the PR template.
-6. **Close.** Samuel merges (squash). After merge, close the issue and update the workflow-status comment.
+5. **Deliver.** Use the PR template. For an ordinary issue, open one PR into `main` whose body says `Implements #<n>`. For a goal, give each part its own PR, checks and review. Put `Part of #<n>` in the body and `Refs: #<n>` in the footer, using the same goal number. Track each part and PR in the goal issue's progress comment. An existing ordinary issue completed by a part may be referenced separately. Do not mark the goal implemented or closed, or add a closing reference to it in the PR, commits, or GitHub links. The reviewer checks the goal body, footer, commits and links for matching numbers and closing references and records the result. AgentFlow's PR description validator currently requires `Implements` or `Closes`; do not add either for the goal to satisfy it. If that validator becomes mandatory, stop rather than bypass it.
+6. **Close.** A human merges each PR by squash. For an ordinary issue, close the issue and update the workflow-status comment after merge. A goal remains open after every merge, including the last. Once all agreed work has merged, the first mate offers the human a decision to close it.
 
 ## Opt-in: Meshloop
 
