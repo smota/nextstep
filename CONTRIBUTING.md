@@ -35,5 +35,8 @@ focused security review — flag this explicitly in your PR description.
 
 Work starts from a GitHub issue opened with one of the templates in `.github/ISSUE_TEMPLATE/`;
 [work intake](docs/work-intake.md) describes the flow. Describe what changed and why, and how you
-tested it (`npm test` output is enough for most changes). Reference the issue with
-`Implements #<n>`. Small, focused PRs are easier to review than large ones.
+tested it (`npm test` output is enough for most changes). For an ordinary issue, use one PR and
+`Implements #<n>`. A `kind:goal` issue may have one or more independently reviewable PRs; use
+`Part of #<n>` in each body and `Refs: #<n>` in its footer, with the same goal number and no
+closing reference to the goal. Follow [work intake](docs/work-intake.md) for branches, review,
+progress tracking and human closure. Small, focused PRs are easier to review than large ones.
